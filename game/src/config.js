@@ -46,7 +46,10 @@ export const MATERIALS = {
   stone: {
     label: 'Batu',
     density: 3.4,
-    breakStrain: 0.12, // batu berat tapi rapuh: hati-hati saat jatuh
+    breakStrain: 0.25, // batu berat dan cukup rapuh — cukup kuat untuk
+    // menahan guncangan saat balok bertumpuk mereda (di bawah 0.20 piramida
+    // tantangan Runtuh hancur sendiri sebelum bola menyentuhnya), tapi tetap
+    // pecah saat dihantam keras; baja (0.30) tetap yang paling kuat.
     stiffness: 1.0,
     color: '#8a8d94',
     dark: '#5f6268',

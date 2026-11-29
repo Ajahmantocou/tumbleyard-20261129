@@ -93,7 +93,8 @@ export function buildTallTower(world, baseX) {
 
 export const SHOT_SCENES = {
   // Cover: jembatan rangka + kendaraan melaju + bola menggelinding.
-  cover: { frames: 45, build(world) {
+  // 60 frame: kendaraan sudah di tengah jembatan, bukan di tepinya.
+  cover: { frames: 60, build(world) {
     setupChallenge(world, 'bridge');
     buildTrussBridge(world);
     buildRover(world, 300, WORLD.groundY - 48);
@@ -104,18 +105,24 @@ export const SHOT_SCENES = {
     world.mode = 'play';
     world.motorOn = true;
   } },
-  // Runtuh: menara tinggi kena bola penghancur, tertangkap saat ambruk.
-  collapse: { frames: 150, build(world) {
-    setupChallenge(world, 'tower');
-    buildTallTower(world, 640);
-    const ball = addPartToWorld(world, 'ball', 240, 300, 0, 0, 'stone');
-    // Dorong bola ke arah menara lewat kecepatan awal (geser posisi lama).
-    const p = world.engine.points[ball.points[0]];
-    p.ox = p.x - 14;
+  // Runtuh: piramida batu tantangan Runtuh, tertangkap saat ambruk.
+  // Riwayat: menara kayu terlalu stabil (bola menghantam alas tapi menara
+  // tetap berdiri); piramida batu tantangan Runtuh adalah struktur yang
+  // memang dirancang untuk roboh — balok-baloknya bertumpuk lepas dan
+  // berjatuhan begitu simulasi berjalan, lengkap dengan serpihan dan bola
+  // gantung tantangan. Perbaikan pendukung di config.js: breakStrain batu
+  // 0.12 → 0.25, karena di 0.12 balok hancur sendiri sebelum sempat
+  // berjatuhan (pengikat dalam balok putus saat tumpukan mereda) dan
+  // tergambar sebagai segitiga raksasa; di 0.25 balok tetap utuh dan
+  // berjatuhan sebagai balok. Adegan memakai 60 frame simulasi.
+  collapse: { frames: 60, build(world) {
+    setupChallenge(world, 'wreck');
     world.mode = 'play';
     world.windOn = true;
   } },
   // Bangun: jembatan setengah jadi + garis bayangan balok berikutnya.
+  // Lantai 4 balok + rangka segitiga baja utuh di bawahnya, supaya adegan
+  // terbaca sebagai "konstruksi yang sedang dikerjakan", bukan kanvas kosong.
   build: { frames: 0, build(world, input) {
     setupChallenge(world, 'bridge');
     const deckTop = WORLD.groundY - 18;
@@ -123,7 +130,11 @@ export const SHOT_SCENES = {
     for (let i = 0; i < 4; i++) {
       addPartToWorld(world, 'block', 480 + i * 40, deckTop, 480 + (i + 1) * 40, deckBottom, 'wood');
     }
+    // Rangka Warren di bawah lantai: dua segitiga baja yang sudah terpasang.
     addPartToWorld(world, 'beam', 480, deckBottom, 520, deckBottom + 64, 'steel');
+    addPartToWorld(world, 'beam', 520, deckBottom + 64, 560, deckBottom, 'steel');
+    addPartToWorld(world, 'beam', 560, deckBottom, 600, deckBottom + 64, 'steel');
+    addPartToWorld(world, 'beam', 600, deckBottom + 64, 640, deckBottom, 'steel');
     world.mode = 'build';
     if (input) {
       input.tool = 'beam';
