@@ -1,0 +1,48 @@
+/* TUMBLEYARD — tampilan antarmuka: gelap, tegas, seperti meja kerja. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #141a21; color: #e8eef4; font-family: "Segoe UI", system-ui, sans-serif; }
+#app { max-width: 1560px; margin: 0 auto; padding: 10px 14px 14px; }
+
+#topbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 2px 10px; }
+#brand { display: flex; gap: 12px; align-items: center; }
+#logo { font-size: 38px; }
+#brand h1 { margin: 0; font-size: 26px; letter-spacing: 3px; color: #ffd94d; }
+#brand p { margin: 0; font-size: 13px; color: #9fb0c0; }
+#mode-box { display: flex; gap: 10px; align-items: center; }
+#mode-label { background: #2b6cb0; color: #fff; font-weight: 700; font-size: 13px; padding: 6px 12px; border-radius: 20px; letter-spacing: 1px; }
+#parts-count { font-size: 13px; color: #9fb0c0; }
+
+#challenges { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+#challenges button { background: #232d38; color: #dfe8f0; border: 1px solid #3a4756; border-radius: 8px; padding: 8px 14px; font-size: 14px; cursor: pointer; }
+#challenges button:hover { background: #2e3b49; }
+#challenges button.active { background: #ffd94d; color: #1a2027; border-color: #ffd94d; font-weight: 700; }
+#challenge-title { margin-left: auto; font-size: 15px; font-weight: 700; color: #ffd94d; }
+
+#stage { display: flex; gap: 12px; align-items: flex-start; }
+#toolbar { width: 218px; flex-shrink: 0; background: #1d252e; border: 1px solid #33404e; border-radius: 12px; padding: 12px; }
+#toolbar h2 { margin: 2px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: #9fb0c0; }
+#toolbar button { display: block; width: 100%; text-align: left; background: #28323e; color: #e8eef4; border: 1px solid #3a4756; border-radius: 8px; padding: 9px 10px; margin-bottom: 7px; font-size: 14px; cursor: pointer; }
+#toolbar button:hover { background: #33404f; }
+#toolbar button.active { background: #ffd94d; color: #1a2027; border-color: #ffd94d; font-weight: 700; }
+#toolbar button span { display: block; font-size: 11px; color: #9fb0c0; margin-top: 2px; }
+#toolbar button.active span { color: #5a4a12; }
+#toolbar kbd { background: #141a21; color: #ffd94d; border-radius: 4px; padding: 1px 5px; font-size: 11px; float: right; }
+#toolbar button.active kbd { background: #1a2027; }
+#material-button { background: #3a2f16 !important; border-color: #8a6d1f !important; }
+
+#score-box { background: #141a21; border: 1px solid #33404e; border-radius: 8px; padding: 10px; margin: 4px 0 10px; }
+#score-box h2 { margin: 0 0 6px; }
+#score-line { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: #7ee2a8; }
+#challenge-hint { margin: 0; font-size: 12px; line-height: 1.5; color: #b8c6d2; }
+#controls button { font-size: 13px; padding: 7px 10px; }
+#drive-hint { font-size: 11px; color: #9fb0c0; line-height: 1.5; margin: 4px 0 0; }
+
+#canvas-wrap { position: relative; flex: 1; min-width: 0; }
+#game { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #33404e; background: #7ec8e8; cursor: crosshair; }
+#help-panel { position: absolute; top: 12px; right: 12px; width: 360px; background: rgba(20, 26, 33, 0.94); border: 1px solid #4a5a6a; border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.55; }
+#help-panel h3 { margin: 0 0 8px; color: #ffd94d; }
+#help-panel ul { margin: 0; padding-left: 18px; }
+#help-panel li { margin-bottom: 6px; }
+.hidden { display: none !important; }
+
+#statusbar { display: flex; justify-content: space-between; margin-top: 10px; font-size: 12px; color: #7e8fa0; }

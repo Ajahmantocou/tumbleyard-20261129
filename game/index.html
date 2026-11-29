@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMBLEYARD — Sandbox Fisika</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="logo">🧱</span>
+      <div>
+        <h1>TUMBLEYARD</h1>
+        <p>Sandbox Fisika — bangun, uji, robohkan, ulangi</p>
+      </div>
+    </div>
+    <div id="mode-box">
+      <span id="mode-label">MODE BANGUN</span>
+      <span id="parts-count">Bagian: 0</span>
+    </div>
+  </header>
+
+  <nav id="challenges" aria-label="Tantangan">
+    <button data-challenge="free" class="active">🏖️ Bebas</button>
+    <button data-challenge="bridge">🌉 Jembatan</button>
+    <button data-challenge="tower">🗼 Menara</button>
+    <button data-challenge="rover">🚗 Kendaraan</button>
+    <button data-challenge="wreck">💥 Runtuh</button>
+    <span id="challenge-title">Bebas</span>
+  </nav>
+
+  <div id="stage">
+    <aside id="toolbar" aria-label="Alat bangun">
+      <h2>Alat Bangun</h2>
+      <button data-tool="beam" class="active">📏 Balok <kbd>1</kbd><span>tarik dua titik</span></button>
+      <button data-tool="block">🧱 Blok <kbd>2</kbd><span>tarik persegi</span></button>
+      <button data-tool="wheel">🛞 Roda <kbd>3</kbd><span>klik untuk pasang</span></button>
+      <button data-tool="rope">🪢 Tali <kbd>4</kbd><span>tarik dua titik</span></button>
+      <button data-tool="ball">⚽ Bola <kbd>5</kbd><span>klik untuk jatuh</span></button>
+      <button data-tool="weight">📦 Pemberat <kbd>6</kbd><span>peti 500 kg</span></button>
+      <button data-tool="erase">🧽 Hapus <kbd>7</kbd><span>klik bagian</span></button>
+      <button id="material-button">Material: <span id="material-label">Kayu</span> <kbd>M</kbd></button>
+      <div id="score-box">
+        <h2>Skor</h2>
+        <p id="score-line">Bangun apa saja.</p>
+        <p id="challenge-hint"></p>
+      </div>
+      <div id="controls">
+        <button id="test-button">▶ Uji (Spasi)</button>
+        <button id="slowmo-button">🐢 Lambat <kbd>S</kbd></button>
+        <button id="wind-button" class="active">🌬️ Angin <kbd>W</kbd></button>
+        <button id="undo-button">↩ Urung <kbd>U</kbd></button>
+        <button id="reset-button">🔄 Ulangi <kbd>R</kbd></button>
+        <button id="sound-button" class="active">🔊 Suara</button>
+        <button id="help-button">❓ Bantuan</button>
+      </div>
+      <p id="drive-hint">Tahan <kbd>D</kbd> untuk gas saat kendaraan diuji.</p>
+    </aside>
+
+    <main id="canvas-wrap">
+      <canvas id="game" width="1280" height="800"></canvas>
+      <div id="help-panel" class="hidden">
+        <h3>Cara Bermain</h3>
+        <ul>
+          <li><b>Bangun:</b> pilih alat di kiri, lalu tarik atau klik di kanvas. Ujung balok yang dekat titik lain akan menempel otomatis.</li>
+          <li><b>Uji:</b> tekan <b>Spasi</b> untuk menjalankan simulasi. Saat simulasi jalan, seret titik mana pun dengan mouse.</li>
+          <li><b>Tantangan:</b> Jembatan (tahan peti 500 kg), Menara (setinggi mungkin melawan angin), Kendaraan (tahan D untuk gas), Runtuh (robohkan menara batu).</li>
+          <li><b>Warna pengikat:</b> kuning = hampir patah, merah = kritis. Perkuat bagian itu sebelum diuji.</li>
+          <li><b>Pintasan:</b> 1–7 ganti alat, M ganti material, S gerak lambat, W angin, U urung, R ulangi.</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <footer id="statusbar">
+    <span>Semua simulasi berjalan lokal di browser — tanpa jaringan.</span>
+    <span>TUMBLEYARD · dibuat dari nol untuk make.fun</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
